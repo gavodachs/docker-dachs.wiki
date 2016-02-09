@@ -464,9 +464,6 @@ $ gavo imp magic/q
 ```
 <resource schema="magic">
 
-  <!--                                                                        -->
-  <!--  Resource's metadata: here is how the world get to know your dataset.  -->
-  <!--                                                                        -->
   <meta name="title">MAGIC test</meta>
   <meta name="description">
     The MAGIC project observes the VHE sky (GeV~TeV) through Cherenkov radiation events.
@@ -498,17 +495,15 @@ $ gavo imp magic/q
     <meta name="profile">AllSky ICRS</meta>
   </meta>
 
-
-  <!-- =============== -->
-  <!--  Table block    -->
-  <!-- =============== -->
   <table id="main" onDisk="True">
     <mixin
       fluxCalibration="ABSOLUTE"
       fluxUnit="erg/(s.cm**2)"
       spectralUnit="Hz"
+
       fluxUCD="phot.flux.density;em.freq"
       spectralUCD="em.freq"
+
       > //ssap#hcd
     </mixin>
   </table>
@@ -526,28 +521,14 @@ $ gavo imp magic/q
     </column>
   </table>
 
-  <!-- =============== -->
-  <!--  Data block     -->
-  <!-- =============== -->
   <data id="import">
-
-    <!--                      -->
-    <!--  data sources        -->
-    <!--                      -->
     <sources pattern='FITS_out/*.fits' recurse="True" />
-
-    <!--                      -->
-    <!--  sources grammar     -->
-    <!--                      -->
     <fitsProdGrammar hdu="1" qnd="False">
       <rowfilter procDef="//products#define">
         <bind name="table">"\schema.data"</bind>
       </rowfilter>
     </fitsProdGrammar>
 
-    <!--                      -->
-    <!--  make [data->table]  -->
-    <!--                      -->
     <make table="main">
       <rowmaker idmaps="*">
         <apply procDef="//ssap#setMeta" name="setMeta">
@@ -589,9 +570,6 @@ $ gavo imp magic/q
     </make>
   </data>
 
-  <!-- =============== -->
-  <!--  Service block  -->
-  <!-- =============== -->
   <service id="web" defaultRenderer="form">
     <meta name="shortName">Magic Web</meta>
     <meta name="title">Magic Public Spectra Web Interface</meta>
@@ -603,12 +581,13 @@ $ gavo imp magic/q
       <autoCols>accref, mime, ssa_targname,ssa_aperture, ssa_dateObs</autoCols>
       <FEED source="//ssap#atomicCoords"/>
       <outputField original="ssa_specstart" displayHint="displayUnit=Angstrom"/>
-      <outputField original="ssa_specend" displayHint="displayUnit=Angstrom"/>
+      <outputField original="ssa_specend" displayHint="displayUnit=Angstrom"/>   <!-- Bug: try to use 'Hz' -->
     </outputTable>
   </service>
 
-  <service id="ssa" allowed="form,ssap.xml">      <!-- Why we have "form" here?! Sould we? -->
-    <meta name="shortName">MAGIC SSAP</meta>
+  <service id="ssa" allowed="ssap.xml">
+    <meta name="shortName">Magic SSAP</meta>
+    <meta name="title">Magic Public Spectra SSAP Interface</meta>
     <meta name="ssap.dataSource">observation</meta>
     <meta name="ssap.creationType">archival</meta>
     <meta name="ssap.testQuery">MAXREC=1</meta>
