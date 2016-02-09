@@ -328,8 +328,8 @@ $ gavo imp magic/q
     <outputTable>
       <autoCols>accref, mime, ssa_targname,ssa_aperture, ssa_dateObs</autoCols>
       <FEED source="//ssap#atomicCoords"/>
-      <outputField original="ssa_specstart" displayHint="displayUnit=Hz"/>
-      <outputField original="ssa_specend" displayHint="displayUnit=Hz"/>
+      <outputField original="ssa_specstart" displayHint="displayUnit=Angstrom"/>
+      <outputField original="ssa_specend" displayHint="displayUnit=Angstrom"/>   <!-- Bug: try to use 'Hz' -->
     </outputTable>
   </service>
 ```
