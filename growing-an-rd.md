@@ -171,3 +171,19 @@ $ gavo imp magic/q.rd
 		</make>
 ```
 
+ This completes the necessary steps -- or pieces -- for building up the minimal table structure on DaCHS internals. Let us quickly define an interface to see what we have in our table.
+
+
+## Services
+
+### Minimum
+
+ Let us define a web form to search on and show our table "main". The least we can do, but gives what we want now, is a `service` element like the following:
+
+```
+	<service id="web" defaultRenderer="form">
+		<dbCore queriedTable="main"/>
+	</service>
+```
+
+But notice that we do not have our service working and the quality of the (meta)data inside our database, at this moment (following the _minimum_ sections only), is pretty poor.
