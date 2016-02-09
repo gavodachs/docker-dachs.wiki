@@ -3,9 +3,9 @@
  Below we exercise the creation of a resource on its steps, defining each block and verifying the partial results. 
  We start from the most basic block: the resource/schema metadata. Then define table and data contents. Finally, we define the services interface.
 
-1. [Resource metadata](#resource-metadata)
-1. Table definition
-1. Data mapping
+1. [Resource metadata](#growing-an-rd-ssa-form_resource-metadata)
+1. [Table definition](#growing-an-rd-ssa-form_table-definition)
+1. [Data mapping](#growing-an-rd-ssa-form_data-mapping)
 1. Services
 
 
@@ -45,7 +45,7 @@ $ gavo admin dumpDF src/template.rd_ > q.rd
 		that the data is transformed and homogeneized in its flux units to values
 		in 'erg/(s.cm2)' and photon energy in equivalent 'Hz' frequency values.
 	</meta>
-	<meta name="creationDate">02-02-2016</meta>
+	<meta name="creationDate">2016-02-13</meta>
 	<meta name="subject">Spectra</meta>
 	<meta name="subject">VHE sources</meta>
 	<meta name="subject">Gamma-ray emission</meta>
@@ -82,3 +82,62 @@ $ gavo imp magic/q.rd
  To understand better the metadata fields just provided and all the other options available in DaCHS, please take a look at [tut::More-on-metadata](http://docs.g-vo.org/DaCHS/tutorial.html#more-on-metadata) and [ref::RMI-style-metadata](http://docs.g-vo.org/DaCHS/ref.html#rmi-style-metadata).
 
  **dd**:[IVOA on Resources Metadata](http://docs.g-vo.org/DaCHS/ref.html#rmi-style-metadata)
+
+
+## Table definition
+
+ We now define the basic table supporting the an SSA data structure. As explained [in the tutorial](http://docs.g-vo.org/DaCHS/tutorial.html#ssap) there are two (basic) kinds of such tables, for homogeneous data collections ([hdc](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin)) and heterogeneous data collections ([mixc](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-mixc-mixin)). Since we are dealing with data from the same instrument and pipeline we will use the "homogeneous", `//ssap#hcd`.
+
+**to Markus**: it is not clear to me what is the impact in chosing one in place of other. I mean, what is the impact from the user point of view, and what is the information the operator should provide to each? Or, more clearly, what are the advantages between them? Also, at [ref:hdc](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin) docs it says "homogeneous means that all values in hcd_outpars are constant for all datasets"; who are "hcd_outpars"? (_Side question: The `//ssap#hcd` has many more parameters to available to be defined, but `//ssap#mixc` has much less; I understand that the "missing" ones come with the use of [setMixcMeta](http://docs.g-vo.org/DaCHS/ref.html#ssap-setmixcmeta) in the `rowmakers` element, right? The difference between them would be just convenience in writing the RD, then?_)
+
+```
+	<table id="main" onDisk="True">
+		<mixin
+			fluxCalibration="ABSOLUTE"
+			fluxUnit="erg/(s.cm**2)"
+			spectralUnit="Hz"
+			> //ssap#hcd
+		</mixin>
+	</table>
+```
+
+ Appending this `table` block to our `resource` definition and running again `gavo import magic/q.rd` should still complain about a missing `data` block. But now we gain a link at the resource's page `http://localhost:8080/browse/magic/q`. Yes, if you've done that already and clicked on the link you noticed the link is broken...which we will fix in the very next step by defining some `data` for the joy of everybody.
+
+
+## Data mapping
+
+ At this very first moment on the `data` block we will define an absolutely generic element. That's why we just want to see what DaCHS has for us when we give to him the most fundamental blocks he needs to structure its tables internally.
+
+ So, let's just append the following lines to our `resource` definition:
+
+```
+	<data id="import">
+		<make table="main"/>
+	</data>
+```
+
+ As we see, it doesn't seam to mean much. But if we now run the `gavo imp magic/q` step again instead of seeing the warning message, we see some activity. We then run to the browser, go to the `magic.main` link and voilà! Those are all the information defined by the table+mixin we used here, pre-defined by `//ssap#hcd`.
+
+ OK then. Now that we saw the skeleton standing up let's feed it and see it working. 
+
+ The `data` element is clearly lacking instructions on how to deal with the data, we need to declare from where and how our data is to be imported. The _where_ is done by declaring a `sources` element, while the _how_ is done through a grammar element.
+
+ [Sources](http://docs.g-vo.org/DaCHS/ref.html#element-sources) will simply point to the data files. In this case, a bunch of FITS files inside a directory named 'FITS':
+
+```
+		<sources pattern='FITS/*.fits' recurse="True" />
+```
+
+ Grammars are elements for reading files containing your data, and as such there are lots of different grammars DaCHS had already implemented for us ;) In particular, since our data is stored in FITS files, we have two options to choose from, [fitsProdGrammar](http://docs.g-vo.org/DaCHS/ref.html#element-fitsprodgrammar) and [fitsTableGrammar](http://docs.g-vo.org/DaCHS/ref.html#element-fitstablegrammar). Reading the documentation we should be able to quickly choose for the `fitsProdGrammar` -- since we are interested in making a table with spectra files (fits) linked, where the fits header keywords are to be used for table cells.
+
+ Our `fitsProdGrammar` element would be called like the following (where `hdu="1"` means the position of our spectral data/table in the HDU's list):
+
+```
+		<fitsProdGrammar hdu="1" qnd="False">
+			<rowfilter procDef="//products#define">
+				<bind name="table">"\schema.data"</bind>
+				<bind name="preview">"\standardPreviewPath"</bind>
+				<bind name="preview_mime">"image/png"</bind>
+			</rowfilter>
+		</fitsProdGrammar>
+```
