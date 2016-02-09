@@ -269,7 +269,7 @@ $ gavo imp magic/q.rd
         self.sourceToken["accref"]).localpath
         hdu = pyfits.open(fitsPath)[1]
         for row in enumerate(hdu.data):
-          yield {"spectral": row[1][0], "flux": row[1][2], "fluxerror": row[1][2]}
+          yield {"spectral": row[1][0], "flux": row[1][2], "fluxerror": row[1][3]}
       </code>
       </iterator>
     </embeddedGrammar>
