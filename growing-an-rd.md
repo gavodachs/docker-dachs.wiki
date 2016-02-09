@@ -40,40 +40,39 @@ $ gavo admin dumpDF src/template.rd_ > q.rd
 
 ```
 <resource schema="magic">
-	<meta name="title">MAGIC.pic transformed</meta>
-	<meta name="description">
-		The [MAGIC](https://magic.mpp.mpg.de/) project observes the
-		VHE sky (GeV~TeV) through Cherenkov radiation events.
-		The project is operating since 2004 and with the support
-		from the [SVO](http://svo.cab.inta-csic.es/main/index.php) team
-		they provide data access through a [VO](http://vobs.magic.pic.es/) services.
-		Our goal here is to provide the same kind of service with the difference
-		that the data is transformed and homogeneized in its flux units to values
-		in 'erg/(s.cm2)' and photon energy in equivalent 'Hz' frequency values.
-	</meta>
-	<meta name="creationDate">2016-02-13</meta>
-	<meta name="subject">Spectra</meta>
-	<meta name="subject">VHE sources</meta>
-	<meta name="subject">Gamma-ray emission</meta>
+  <meta name="title">MAGIC.pic transformed</meta>
+  <meta name="description">
+    The [MAGIC](https://magic.mpp.mpg.de/) project observes the
+    VHE sky (GeV~TeV) through Cherenkov radiation events.
+    The project is operating since 2004 and with the support
+    from the [SVO](http://svo.cab.inta-csic.es/main/index.php) team
+    they provide data access through a [VO](http://vobs.magic.pic.es/) services.
+    Our goal here is to provide the same kind of service with the difference
+    that the data is transformed and homogeneized in its flux units to values
+    in 'erg/(s.cm2)' and photon energy in equivalent 'Hz' frequency values.
+  </meta>
+  <meta name="creationDate">02-02-2016</meta>
+  <meta name="subject">Spectra</meta>
+  <meta name="subject">VHE sources</meta>
+  <meta name="subject">Gamma-ray emission</meta>
 
-	<meta name="creator.name">Discussion</meta>
-	<meta name="contact.name">Discussion</meta>
-	<meta name="contact.email">Discussion</meta>
+  <meta name="creator.name">The MAGIC collaboration</meta>
+  <meta name="contact.name">___</meta>
+  <meta name="contact.email">___</meta>
+  <meta name="instrument">___</meta>
+  <meta name="facility">MAGIC</meta>
 
-	<meta name="instrument">MAGIC</meta>
-	<meta name="facility">MAGIC</meta>
+  <meta name="source">
+    The MAGIC data center, http://magic.pic.es/
+  </meta>
+  <meta name="contentLevel">Research</meta>
+  <meta name="type">Catalog</meta>  <!-- or Archive, Survey -->
 
-	<meta name="source">
-		The MAGIC data center, http://magic.pic.es/
-	</meta>
-	<meta name="contentLevel">Research</meta>
-	<meta name="type">Catalog</meta>  <!-- or Archive, Survey -->
-
-	<meta name="coverage">
-		<meta name="waveband">Gamma-ray</meta> <!-- One of Radio, Millimeter,
-			Infrared, Optical, UV, EUV, X-ray, Gamma-ray, can be repeated -->
-		<meta name="profile">AllSky ICRS</meta>
-	</meta>
+  <meta name="coverage">
+    <meta name="waveband">Gamma-ray</meta> <!-- One of Radio, Millimeter,
+    Infrared, Optical, UV, EUV, X-ray, Gamma-ray, can be repeated -->
+    <meta name="profile">AllSky ICRS</meta>
+  </meta>
 
 </resource>
 ```
@@ -99,14 +98,18 @@ $ gavo imp magic/q.rd
 **to Markus**: it is not clear to me what is the impact in chosing one in place of other. I mean, what is the impact from the user point of view, and what is the information the operator should provide to each? Or, more clearly, what are the advantages between them? Also, at [ref:hdc](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin) docs it says "homogeneous means that all values in hcd_outpars are constant for all datasets"; who are "hcd_outpars"? (_Side question: The `//ssap#hcd` has many more parameters to available to be defined, but `//ssap#mixc` has much less; I understand that the "missing" ones come with the use of [setMixcMeta](http://docs.g-vo.org/DaCHS/ref.html#ssap-setmixcmeta) in the `rowmakers` element, right? The difference between them would be just convenience in writing the RD, then?_)
 
 ```
-	<table id="main" onDisk="True">
-		<mixin
-			fluxCalibration="ABSOLUTE"
-			fluxUnit="erg/(s.cm**2)"
-			spectralUnit="Hz"
-			> //ssap#hcd
-		</mixin>
-	</table>
+<!-- here above are the 'meta' elements... -->
+
+  <table id="main" onDisk="True">
+    <mixin
+      fluxCalibration="ABSOLUTE"
+      fluxUnit="erg/(s.cm**2)"
+      spectralUnit="Hz"
+      > //ssap#hcd
+    </mixin>
+  </table>
+
+<!-- here is the end of q.rd: "</resource>" -->
 ```
 
  Appending this `table` block to our `resource` definition and running again `gavo import magic/q.rd` should still complain about a missing `data` block. But now we gain a link at the resource's page `http://localhost:8080/browse/magic/q`. Yes, if you've done that already and clicked on the link you noticed the link is broken...which we will fix in the very next step by defining some `data` for the joy of everybody.
@@ -121,9 +124,13 @@ $ gavo imp magic/q.rd
  So, let's just append the following lines to our `resource` definition:
 
 ```
-	<data id="import">
-		<make table="main"/>
-	</data>
+<!-- here above are the 'table' element... -->
+
+  <data id="import">
+    <make table="main"/>
+  </data>
+
+<!-- here below, ends the resource -->
 ```
 
  As we see, it doesn't seam to mean much. But if we now run the `gavo imp magic/q` step again instead of seeing the warning message, we see some activity. We then run to the browser, go to the `magic.main` link and voilà! Those are all the information defined by the table+mixin we used here, pre-defined by `//ssap#hcd`.
@@ -138,7 +145,16 @@ $ gavo imp magic/q.rd
  [Sources](http://docs.g-vo.org/DaCHS/ref.html#element-sources) will simply point to the data files. In this case, a bunch of FITS files inside a directory named 'FITS':
 
 ```
-		<sources pattern='FITS/*.fits' recurse="True" />
+<!-- here above are the 'table' element... -->
+
+  <data id="import">
+
+    <sources pattern='FITS_out/*.fits' recurse="True" />
+
+    <make table="main"/>
+  </data>
+
+<!-- here below, ends the resource -->
 ```
 
 
@@ -149,11 +165,21 @@ $ gavo imp magic/q.rd
  Our `fitsProdGrammar` element would be called like the following (where `hdu="1"` means the position of our spectral data/table in the HDU's list):
 
 ```
-		<fitsProdGrammar hdu="1" qnd="False">
-			<rowfilter procDef="//products#define">
-				<bind name="table">"\schema.data"</bind>
-			</rowfilter>
-		</fitsProdGrammar>
+<!-- here above are the 'table' element... -->
+
+  <data id="import">
+    <sources pattern='FITS_out/*.fits' recurse="True" />
+
+    <fitsProdGrammar hdu="1" qnd="False">
+      <rowfilter procDef="//products#define">
+        <bind name="table">"\schema.data"</bind>
+      </rowfilter>
+    </fitsProdGrammar>
+
+    <make table="main"/>
+  </data>
+
+<!-- here below, ends the resource -->
 ```
 
  We notice that a `rowfilter` element was declared also. This is necessary to bind the spectra files (pointed by the `sources` element) to our the table.
@@ -170,15 +196,29 @@ $ gavo imp magic/q.rd
  The `make` element goes like:
 
 ```
-		<make table="main">
-			<rowmaker idmaps="*">
-				<apply procDef="//ssap#setMeta" name="setMeta">
-					<bind name="pubDID">\standardPubDID</bind>
-					<bind name="dstitle">@FILENAME</bind>
-					<bind name="targname">@OBJECT</bind>
-				</apply>
-			</rowmaker>
-		</make>
+<!-- here above is the 'table' element... -->
+
+  <data id="import">
+    <sources pattern='FITS_out/*.fits' recurse="True" />
+    <fitsProdGrammar hdu="1" qnd="False">
+      <rowfilter procDef="//products#define">
+        <bind name="table">"\schema.data"</bind>
+      </rowfilter>
+    </fitsProdGrammar>
+
+    <make table="main">
+      <rowmaker idmaps="*">
+        <apply procDef="//ssap#setMeta" name="setMeta">
+          <bind name="pubDID">\standardPubDID</bind>
+          <bind name="dstitle">@FILENAME</bind>
+          <bind name="targname">@OBJECT</bind>
+        </apply>
+      </rowmaker>
+    </make>
+
+  </data>
+
+<!-- here below, ends the resource -->
 ```
 
  This completes the necessary steps -- or pieces -- for building up the minimal table structure on DaCHS internals. Let us quickly define an interface to see what we have in our table.
@@ -191,9 +231,13 @@ $ gavo imp magic/q.rd
  Let us define a web form to search on and show our table "main". The least we can do, but gives what we want now, is a `service` element like the following:
 
 ```
-	<service id="web" defaultRenderer="form">
-		<dbCore queriedTable="main"/>
-	</service>
+<!-- here above are the 'table' element... -->
+
+  <service id="web" defaultRenderer="form">
+    <dbCore queriedTable="main"/>
+  </service>
+
+<!-- here below, ends the resource -->
 ```
 
  Such `service` element should provide you with a huge search form (basically, all available table keys). (Nevermind, we'll not need to fill them to do a "give me all" search.)
