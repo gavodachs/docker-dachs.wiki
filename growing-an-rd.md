@@ -10,6 +10,7 @@
   * [make it right](#growing-an-rd-ssa-form_table-definition_make-it-right)
 1. [Data mapping](#growing-an-rd-ssa-form_data-mapping)
   * [make it work](#growing-an-rd-ssa-form_data-mapping_make-it-work)
+  * [make it right](#growing-an-rd-ssa-form_data-mapping_make-it-right)
 1. [Services](#growing-an-rd-ssa-form_services)
   * [make it work](#growing-an-rd-ssa-form_services_make-it-work)
 1. [Summary](#growing-an-rd-ssa-form_summary)
@@ -114,7 +115,7 @@ $ gavo imp magic/q.rd
 
 ### _Make it right_
 
- For the "main" table, almost nothing should be done. But we should better define some of the [mixin parameters](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin) better:
+ For the "main" table, almost nothing should be done. But we can better define some of the [mixin parameters](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin) better:
 
 ```
   <table id="main" onDisk="True">
@@ -131,7 +132,9 @@ $ gavo imp magic/q.rd
   </table>
 ```
 
- But more important is the definition of another `table`: a table for dealing with the spectral data itself. The `mixin` that defines such `table` is the [//ssap#sdm-instance](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-sdm-instance-mixin). SDM stends for Spectral Data Model. The following table **depends** on our "main" table (because of the use of `//ssap@hcd` mixin there).
+ But more important is the definition of another `table`: a table for dealing with the spectral data itself. The `mixin` that defines such `table` is the [//ssap#sdm-instance](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-sdm-instance-mixin). SDM stends for Spectral Data Model. The following table **depends** on our "main" table (because of the use of `//ssap@hcd` mixin there). The new `mixin` here adds two columns to the previous (hcd) one: _spectral_ and _flux_, although they are not declared here, they will become evident when we define the corresponding `data` element in the [next section](#growing-an-rd-ssa-form_data-mapping_make-it-right).
+
+ There is a broader explanation in the DaCHS documentation about [making SDM tables](http://docs.g-vo.org/DaCHS/ref.html#making-sdm-tables).
 
 ```
   <table id="spectrum">
@@ -141,6 +144,10 @@ $ gavo imp magic/q.rd
       spectralDescription="Frequency"
       > //ssap#sdm-instance
     </mixin>
+    <column name="fluxerror" 
+            ucd="stat.error;phot.flux.density;em.freq">
+      <values nullLiteral="-999"/>
+    </column>
   </table>
 ```
 
@@ -180,7 +187,6 @@ $ gavo imp magic/q.rd
     <make table="main"/>
   </data>
 ```
-
 
 #### Grammar
 
@@ -238,6 +244,40 @@ $ gavo imp magic/q.rd
 ```
 
  This completes the necessary steps -- or pieces -- for building up the minimal table structure on DaCHS internals. Let us quickly define an interface to see what we have in our table.
+
+
+### _Make it right_
+
+ Here we define the `data` element for feeding the "spectrum" table declared in the [previous section](#growing-an-rd-ssa-form_table-definition_make-it-right). The lines below are quite more complex once we embed some blocks of (python) code. The code, as we may notice from the name of the grammar here in use, `embeddedGrammar`, is used for defining a custom grammar to ingest the spectral data found in our FITS files.
+
+```
+  <data id="build_sdm_data" auto="False">
+    <embeddedGrammar>
+      <iterator>
+        <setup>
+          <code>
+            from gavo.utils import pyfits
+            from gavo.protocols import products
+          </code>
+        </setup>
+      <code>
+        fitsPath = products.RAccref.fromString(
+        self.sourceToken["accref"]).localpath
+        hdu = pyfits.open(fitsPath)[1]
+        for row in enumerate(hdu.data):
+          yield {"spectral": row[1][0], "flux": row[1][2], "fluxerror": row[1][2]}
+      </code>
+      </iterator>
+    </embeddedGrammar>
+    <make table="spectrum">
+      <parmaker>
+        <apply procDef="//ssap#feedSSAToSDM"/>
+      </parmaker>
+    </make>
+  </data>
+```
+
+ The `make` element here is just a generic (but necessary!) call to the procedure to sync the tables. All the hard work is at the `embeddedGrammar`.
 
 
 ## Services
