@@ -4,9 +4,13 @@
  We start from the most basic block: the resource/schema metadata. Then define table and data contents. Finally, we define the services interface.
 
 1. [Resource metadata](#growing-an-rd-ssa-form_resource-metadata)
+  * make it work
 1. [Table definition](#growing-an-rd-ssa-form_table-definition)
+  * make it work
 1. [Data mapping](#growing-an-rd-ssa-form_data-mapping)
-1. Services
+  * make it work
+1. [Services](#growing-an-rd-ssa-form_services)
+  * make it work
 
 
  In this example we will setup an interface for spectral data access. Since a spectrum itself is a collection of _energy-vs-flux_ values, and we want to provide a set of such spectra, we can visualize such interface as a table of spectra, where each spectrum is stored in a file. Such file can be a FITS or VOtable format file. An example of such kind of table can be seen at the [MAGIC-VObs](http://vobs.magic.pic.es/fits/), where they relate observational data (in FITS format) to the corresponding articles.
@@ -23,6 +27,8 @@ Note-2: The terms "gavo" and "dachs" are used interchangeably here; if/whenever 
 
 
 ## Resource metadata
+
+### Make it work
 
  As explainded in ["the structure of an RD"](The-structure-of-an-RD), the set of `meta` elements at the beggining of your RD are there to explain why does it exist. To not start from a blank sheet, DaCHS provides a way to generate a template for such (meta)data collection. And it goes like described in [its guide](http://docs.g-vo.org/DaCHS/tutorial.html#starting-from-scratch):
 
@@ -86,6 +92,8 @@ $ gavo imp magic/q.rd
 
 ## Table definition
 
+### Make it work
+
  We now define the basic table supporting the an SSA data structure. As explained [in the tutorial](http://docs.g-vo.org/DaCHS/tutorial.html#ssap) there are two (basic) kinds of such tables, for homogeneous data collections ([hdc](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin)) and heterogeneous data collections ([mixc](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-mixc-mixin)). Since we are dealing with data from the same instrument and pipeline we will use the "homogeneous", `//ssap#hcd`.
 
 **to Markus**: it is not clear to me what is the impact in chosing one in place of other. I mean, what is the impact from the user point of view, and what is the information the operator should provide to each? Or, more clearly, what are the advantages between them? Also, at [ref:hdc](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin) docs it says "homogeneous means that all values in hcd_outpars are constant for all datasets"; who are "hcd_outpars"? (_Side question: The `//ssap#hcd` has many more parameters to available to be defined, but `//ssap#mixc` has much less; I understand that the "missing" ones come with the use of [setMixcMeta](http://docs.g-vo.org/DaCHS/ref.html#ssap-setmixcmeta) in the `rowmakers` element, right? The difference between them would be just convenience in writing the RD, then?_)
@@ -106,6 +114,8 @@ $ gavo imp magic/q.rd
 
 ## Data mapping
 
+### Make it work
+
  At this very first moment on the `data` block we will define an absolutely generic element. That's why we just want to see what DaCHS has for us when we give to him the most fundamental blocks he needs to structure its tables internally.
 
  So, let's just append the following lines to our `resource` definition:
@@ -123,7 +133,7 @@ $ gavo imp magic/q.rd
  The `data` element is clearly lacking instructions on how to deal with the data, we need to declare from where and how our data is to be imported. The _where_ is done by declaring a `sources` element, while the _how_ is done through a grammar element.
 
 
-### Sources
+#### Sources
 
  [Sources](http://docs.g-vo.org/DaCHS/ref.html#element-sources) will simply point to the data files. In this case, a bunch of FITS files inside a directory named 'FITS':
 
@@ -132,7 +142,7 @@ $ gavo imp magic/q.rd
 ```
 
 
-### Grammar
+#### Grammar
 
  Grammars are elements for reading files containing your data, and as such there are lots of different grammars DaCHS had already implemented for us ;) In particular, since our data is stored in FITS files, we have two options to choose from, [fitsProdGrammar](http://docs.g-vo.org/DaCHS/ref.html#element-fitsprodgrammar) and [fitsTableGrammar](http://docs.g-vo.org/DaCHS/ref.html#element-fitstablegrammar). Reading the documentation we should be able to quickly choose for the `fitsProdGrammar` -- since we are interested in making a table with spectra files (fits) linked, where the fits header keywords are to be used for table cells.
 
@@ -151,7 +161,7 @@ $ gavo imp magic/q.rd
 **Markus**: I don't understand the rowfilter+procdef. Since `procDef` talks about "procedure", `//products#define` says something about "enters values into grammar" and `rowfilter` sounds like an iterator, I just take for granted that this `rowfilter` block is mandatory whenever I want to link my table to the files the grammar (here, fits) is accessing. About the `bind` element above: what does `\schema.data` mean?
 
 
-### Make
+#### Make
 
  Once we declared from where data comes and how it is supposed to be read, we just have to actually make it happen. So now we should fill the `make` element with key/value mappings/bindings.
 
@@ -176,7 +186,7 @@ $ gavo imp magic/q.rd
 
 ## Services
 
-### Minimum
+### Make it work
 
  Let us define a web form to search on and show our table "main". The least we can do, but gives what we want now, is a `service` element like the following:
 
