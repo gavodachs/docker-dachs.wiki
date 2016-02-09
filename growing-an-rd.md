@@ -311,6 +311,27 @@ $ gavo imp magic/q
 
 ### _Make it right_
 
+ Now we should fix our faulty or missing services. First, remember our web form, with lots of fields available for searching the table and the plethora of columns being output? (I doubt you forgot, anyway...) Well, now we should fix it. Regarding the web form `service` we could evolve such element to what follows:
+
+```
+  <service id="web" defaultRenderer="form">
+    <meta name="shortName">Magic Web</meta>
+    <meta name="title">Magic Public Spectra Web Interface</meta>
+    <dbCore queriedTable="main"/>
+      <condDesc buildFrom="ssa_location"/>
+      <condDesc buildFrom="ssa_dateObs"/>
+    </dbCore>
+    <outputTable>
+      <autoCols>accref, mime, ssa_targname,ssa_aperture, ssa_dateObs</autoCols>
+      <FEED source="//ssap#atomicCoords"/>
+      <outputField original="ssa_specstart" displayHint="displayUnit=Hz"/>
+      <outputField original="ssa_specend" displayHint="displayUnit=Hz"/>
+    </outputTable>
+  </service>
+```
+
+ What we are defining here is the following. The `condDesc` elements inside `dbCore` are asking DaCHS to provide a (web) form with only two querying arguments: position of an object and date of observation. The `outputTable` element (as it suggests) formats the output table to present only those listed columns.
+
  We finally define our SSAP service/interface. As usual for the `service` elements, the declaration is pretty straightforward. But I think it is worth noticing the `//ssap#hcd_condDescs` parameter inside the `ssapCore` element: it is a predefined set of conditions to query the SSAP database.
 
 ```
