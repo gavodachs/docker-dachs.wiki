@@ -7,6 +7,7 @@
   * [make it work](#growing-an-rd-ssa-form_resource-metadata_make-it-work)
 1. [Table definition](#growing-an-rd-ssa-form_table-definition)
   * [make it work](#growing-an-rd-ssa-form_table-definition_make-it-work)
+  * [make it work](#growing-an-rd-ssa-form_table-definition_make-it-right)
 1. [Data mapping](#growing-an-rd-ssa-form_data-mapping)
   * [make it work](#growing-an-rd-ssa-form_data-mapping_make-it-work)
 1. [Services](#growing-an-rd-ssa-form_services)
