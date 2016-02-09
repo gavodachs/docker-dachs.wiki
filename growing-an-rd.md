@@ -42,23 +42,22 @@ $ gavo admin dumpDF src/template.rd_ > q.rd
 
 ```
 <resource schema="magic">
-  <meta name="title">MAGIC.pic transformed</meta>
+
+  <meta name="title">MAGIC test</meta>
   <meta name="description">
-    The [MAGIC](https://magic.mpp.mpg.de/) project observes the
-    VHE sky (GeV~TeV) through Cherenkov radiation events.
-    The project is operating since 2004 and with the support
-    from the [SVO](http://svo.cab.inta-csic.es/main/index.php) team
-    they provide data access through a [VO](http://vobs.magic.pic.es/) services.
+    The MAGIC project observes the VHE sky (GeV~TeV) through Cherenkov radiation events.
+    The project is operating since 2004 and with the support from the Spain-VO team
+    they provide data access through a VO-SSAP and web services.
     Our goal here is to provide the same kind of service with the difference
-    that the data is transformed and homogeneized in its flux units to values
-    in 'erg/(s.cm2)' and photon energy in equivalent 'Hz' frequency values.
+    that the data is transformed and homogeneized in its flux units, to values
+    in 'erg/(s.cm2)', and photon energy values in equivalent 'Hz' frequency values.
   </meta>
   <meta name="creationDate">02-02-2016</meta>
   <meta name="subject">Spectra</meta>
   <meta name="subject">VHE sources</meta>
   <meta name="subject">Gamma-ray emission</meta>
 
-  <meta name="creator.name">The MAGIC collaboration</meta>
+  <meta name="creator.name">___</meta>
   <meta name="contact.name">___</meta>
   <meta name="contact.email">___</meta>
   <meta name="instrument">___</meta>
@@ -68,11 +67,10 @@ $ gavo admin dumpDF src/template.rd_ > q.rd
     The MAGIC data center, http://magic.pic.es/
   </meta>
   <meta name="contentLevel">Research</meta>
-  <meta name="type">Catalog</meta>  <!-- or Archive, Survey -->
+  <meta name="type">Catalog</meta>
 
   <meta name="coverage">
-    <meta name="waveband">Gamma-ray</meta> <!-- One of Radio, Millimeter,
-    Infrared, Optical, UV, EUV, X-ray, Gamma-ray, can be repeated -->
+    <meta name="waveband">Gamma-ray</meta>
     <meta name="profile">AllSky ICRS</meta>
   </meta>
 
@@ -219,7 +217,7 @@ $ gavo imp magic/q.rd
 
  As suggested by the tutorial, at the SSAP note, and the [ssap#hcd reference](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin) we should define a `rowmaker` calling the `//ssap#setMeta` procedure. The `//ssap#setMeta` will declare for each row being parsed all those fields we could see at `localhost:8080/browse/magic/q` before. In other words, the SSAP-set (`//ssap#setMeta`) is the complementary action (within `make` element) for a SSAP-mixin (`//ssap#hcd`) table structure.
 
- The `make` element goes like:
+ Adding to the `make` element, it goes like:
 
 ```
   <data id="import">
@@ -381,28 +379,28 @@ $ gavo imp magic/q
   <meta name="subject">Spectra</meta>
   <meta name="subject">VHE sources</meta>
   <meta name="subject">Gamma-ray emission</meta>
-  
+
   <meta name="creator.name">___</meta>
   <meta name="contact.name">___</meta>
   <meta name="contact.email">___</meta>
   <meta name="instrument">___</meta>
   <meta name="facility">MAGIC</meta>
-  
+
   <meta name="source">
     The MAGIC data center, http://magic.pic.es/
   </meta>
   <meta name="contentLevel">Research</meta>
   <meta name="type">Catalog</meta>
-  
+
   <meta name="coverage">
     <meta name="waveband">Gamma-ray</meta>
     <meta name="profile">AllSky ICRS</meta>
   </meta>
 
-  
-  <!--------------------->
+
+  <!-- =============== -->
   <!--  Table block    -->
-  <!--------------------->
+  <!-- =============== -->
   <table id="main" onDisk="True">
     <mixin
       fluxCalibration="ABSOLUTE"
@@ -411,10 +409,10 @@ $ gavo imp magic/q
       > //ssap#hcd
     </mixin>
   </table>
-  
-  <!--------------------->
+
+  <!-- =============== -->
   <!--  Data block     -->
-  <!--------------------->
+  <!-- =============== -->
   <data id="import">
 
     <!--                      -->
@@ -446,9 +444,9 @@ $ gavo imp magic/q
 
   </data>
 
-  <!--------------------->
+  <!-- =============== -->
   <!--  Service block  -->
-  <!--------------------->
+  <!-- =============== -->
   <service id="web" defaultRenderer="form">
     <dbCore queriedTable="main"/>
   </service>
