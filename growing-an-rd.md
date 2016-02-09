@@ -4,14 +4,13 @@
  We start from the most basic block: the resource/schema metadata. Then define table and data contents. Finally, we define the services interface.
 
 1. [Resource metadata](#growing-an-rd-ssa-form_resource-metadata)
-  * make it work
+  * [make it work](#growing-an-rd-ssa-form_resource-metadata_make-it-work)
 1. [Table definition](#growing-an-rd-ssa-form_table-definition)
-  * make it work
+  * [make it work](#growing-an-rd-ssa-form_table-definition_make-it-work)
 1. [Data mapping](#growing-an-rd-ssa-form_data-mapping)
-  * make it work
+  * [make it work](#growing-an-rd-ssa-form_data-mapping_make-it-work)
 1. [Services](#growing-an-rd-ssa-form_services)
-  * make it work
-
+  * [make it work](#growing-an-rd-ssa-form_services_make-it-work)
 
  In this example we will setup an interface for spectral data access. Since a spectrum itself is a collection of _energy-vs-flux_ values, and we want to provide a set of such spectra, we can visualize such interface as a table of spectra, where each spectrum is stored in a file. Such file can be a FITS or VOtable format file. An example of such kind of table can be seen at the [MAGIC-VObs](http://vobs.magic.pic.es/fits/), where they relate observational data (in FITS format) to the corresponding articles.
 
