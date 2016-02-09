@@ -7,7 +7,7 @@
   * [make it work](#growing-an-rd-ssa-form_resource-metadata_make-it-work)
 1. [Table definition](#growing-an-rd-ssa-form_table-definition)
   * [make it work](#growing-an-rd-ssa-form_table-definition_make-it-work)
-  * [make it work](#growing-an-rd-ssa-form_table-definition_make-it-right)
+  * [make it right](#growing-an-rd-ssa-form_table-definition_make-it-right)
 1. [Data mapping](#growing-an-rd-ssa-form_data-mapping)
   * [make it work](#growing-an-rd-ssa-form_data-mapping_make-it-work)
 1. [Services](#growing-an-rd-ssa-form_services)
@@ -112,6 +112,41 @@ $ gavo imp magic/q.rd
  Appending this `table` block to our `resource` definition and running again `gavo import magic/q.rd` should still complain about a missing `data` block. But now we gain a link at the resource's page `http://localhost:8080/browse/magic/q`. Yes, if you've done that already and clicked on the link you noticed the link is broken...which we will fix in the very next step by defining some `data` for the joy of everybody.
 
 
+### _Make it right_
+
+ For the "main" table, almost nothing should be done. But we should better define some of the [mixin parameters](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin) better:
+
+```
+  <table id="main" onDisk="True">
+    <mixin
+      fluxCalibration="ABSOLUTE"
+      fluxUnit="erg/(s.cm**2)"
+      spectralUnit="Hz"
+
+      fluxUCD="phot.flux.density;em.freq"
+      spectralUCD="em.freq"
+
+      > //ssap#hcd
+    </mixin>
+  </table>
+```
+
+ But more important is the definition of another `table`: a table for dealing with the spectral data itself. The `mixin` that defines such `table` is the [//ssap#sdm-instance](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-sdm-instance-mixin). SDM stends for Spectral Data Model. The following table **depends** on our "main" table (because of the use of `//ssap@hcd` mixin there).
+
+```
+  <table id="spectrum">
+    <mixin
+      ssaTable="main"
+      fluxDescription="Absolute Flux"
+      spectralDescription="Frequency"
+      > //ssap#sdm-instance
+    </mixin>
+  </table>
+```
+
+ This `table` is then filled by the `data` element defined in the next corresponding section.
+
+
 ## Data mapping
 
 ### _Make it work_
@@ -176,7 +211,7 @@ $ gavo imp magic/q.rd
 
  Once we declared from where data comes and how it is supposed to be read, we just have to actually make it happen. So now we should fill the `make` element with key/value mappings/bindings.
 
- As suggested by the tutorial, at the SSAP note, we should define a `rowmaker` calling the `//ssap#setMeta` procedure. The `//ssap#setMeta` will declare for each row being parsed all those fields we could see at `localhost:8080/browse/magic/q` before. In other words, the SSAP-set (`//ssap#setMeta`) is the complementary action (within `make` element) for a SSAP-mixin (`//ssap#hcd`) table structure.
+ As suggested by the tutorial, at the SSAP note, and the [ssap#hcd reference](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin) we should define a `rowmaker` calling the `//ssap#setMeta` procedure. The `//ssap#setMeta` will declare for each row being parsed all those fields we could see at `localhost:8080/browse/magic/q` before. In other words, the SSAP-set (`//ssap#setMeta`) is the complementary action (within `make` element) for a SSAP-mixin (`//ssap#hcd`) table structure.
 
  The `make` element goes like:
 
