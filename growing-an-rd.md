@@ -98,8 +98,6 @@ $ gavo imp magic/q.rd
 **to Markus**: it is not clear to me what is the impact in chosing one in place of other. I mean, what is the impact from the user point of view, and what is the information the operator should provide to each? Or, more clearly, what are the advantages between them? Also, at [ref:hdc](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin) docs it says "homogeneous means that all values in hcd_outpars are constant for all datasets"; who are "hcd_outpars"? (_Side question: The `//ssap#hcd` has many more parameters to available to be defined, but `//ssap#mixc` has much less; I understand that the "missing" ones come with the use of [setMixcMeta](http://docs.g-vo.org/DaCHS/ref.html#ssap-setmixcmeta) in the `rowmakers` element, right? The difference between them would be just convenience in writing the RD, then?_)
 
 ```
-<!-- here above are the 'meta' elements... -->
-
   <table id="main" onDisk="True">
     <mixin
       fluxCalibration="ABSOLUTE"
@@ -108,8 +106,6 @@ $ gavo imp magic/q.rd
       > //ssap#hcd
     </mixin>
   </table>
-
-<!-- here is the end of q.rd: "</resource>" -->
 ```
 
  Appending this `table` block to our `resource` definition and running again `gavo import magic/q.rd` should still complain about a missing `data` block. But now we gain a link at the resource's page `http://localhost:8080/browse/magic/q`. Yes, if you've done that already and clicked on the link you noticed the link is broken...which we will fix in the very next step by defining some `data` for the joy of everybody.
@@ -124,13 +120,9 @@ $ gavo imp magic/q.rd
  So, let's just append the following lines to our `resource` definition:
 
 ```
-<!-- here above are the 'table' element... -->
-
   <data id="import">
     <make table="main"/>
   </data>
-
-<!-- here below, ends the resource -->
 ```
 
  As we see, it doesn't seam to mean much. But if we now run the `gavo imp magic/q` step again instead of seeing the warning message, we see some activity. We then run to the browser, go to the `magic.main` link and voilà! Those are all the information defined by the table+mixin we used here, pre-defined by `//ssap#hcd`.
@@ -145,16 +137,12 @@ $ gavo imp magic/q.rd
  [Sources](http://docs.g-vo.org/DaCHS/ref.html#element-sources) will simply point to the data files. In this case, a bunch of FITS files inside a directory named 'FITS':
 
 ```
-<!-- here above are the 'table' element... -->
-
   <data id="import">
 
     <sources pattern='FITS_out/*.fits' recurse="True" />
 
     <make table="main"/>
   </data>
-
-<!-- here below, ends the resource -->
 ```
 
 
@@ -165,8 +153,6 @@ $ gavo imp magic/q.rd
  Our `fitsProdGrammar` element would be called like the following (where `hdu="1"` means the position of our spectral data/table in the HDU's list):
 
 ```
-<!-- here above are the 'table' element... -->
-
   <data id="import">
     <sources pattern='FITS_out/*.fits' recurse="True" />
 
@@ -178,8 +164,6 @@ $ gavo imp magic/q.rd
 
     <make table="main"/>
   </data>
-
-<!-- here below, ends the resource -->
 ```
 
  We notice that a `rowfilter` element was declared also. This is necessary to bind the spectra files (pointed by the `sources` element) to our the table.
@@ -196,8 +180,6 @@ $ gavo imp magic/q.rd
  The `make` element goes like:
 
 ```
-<!-- here above is the 'table' element... -->
-
   <data id="import">
     <sources pattern='FITS_out/*.fits' recurse="True" />
     <fitsProdGrammar hdu="1" qnd="False">
@@ -217,8 +199,6 @@ $ gavo imp magic/q.rd
     </make>
 
   </data>
-
-<!-- here below, ends the resource -->
 ```
 
  This completes the necessary steps -- or pieces -- for building up the minimal table structure on DaCHS internals. Let us quickly define an interface to see what we have in our table.
@@ -231,7 +211,7 @@ $ gavo imp magic/q.rd
  Let us define a web form to search on and show our table "main". The least we can do, but gives what we want now, is a `service` element like the following:
 
 ```
-<!-- here above are the 'table' element... -->
+<!-- here above is the 'data' element... -->
 
   <service id="web" defaultRenderer="form">
     <dbCore queriedTable="main"/>
