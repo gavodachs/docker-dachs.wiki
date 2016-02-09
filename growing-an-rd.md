@@ -186,4 +186,18 @@ $ gavo imp magic/q.rd
 	</service>
 ```
 
-But notice that we do not have our service working and the quality of the (meta)data inside our database, at this moment (following the _minimum_ sections only), is pretty poor.
+ Such `service` element should provide you with a huge search form (basically, all available table keys). (Nevermind, we'll not need to fill them to do a "give me all" search.)
+
+ Don't forget to update the resource definition asking `gavo` to import again:
+
+```
+$ gavo imp magic/q
+```
+
+ To see this interface (aka, renderer) just click on the corresponding/new link at our famous url, `http://localhost:8080/browse/magic/q` (it should point to `http://localhost:8080/magic/q/web/form`, I give it here for convenience). Scrolling till the end of the page you should be able to direct click the `OK` button and the whole table should come to you.
+
+ This is a ugly table, with lots of (useless) columns. And, depending on the quality of your FITS headers. Anyway, we are the _minimum_ steps, just to see how DaCHS handles our data.
+
+ I highlight: we do not have our service working and the quality of the (meta)data inside our database, at this moment, is pretty poor.
+
+ Now, we scroll back and read the _make it right_ sections. That should give us a fully functional web and ssap services environment.
