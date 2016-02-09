@@ -287,13 +287,9 @@ $ gavo imp magic/q.rd
  Let us define a web form to search on and show our table "main". The least we can do, but gives what we want now, is a `service` element like the following:
 
 ```
-<!-- here above is the 'data' element... -->
-
   <service id="web" defaultRenderer="form">
     <dbCore queriedTable="main"/>
   </service>
-
-<!-- here below, ends the resource -->
 ```
 
  Such `service` element should provide you with a huge search form (basically, all available table keys). (Nevermind, we'll not need to fill them to do a "give me all" search.)
@@ -312,6 +308,25 @@ $ gavo imp magic/q
 
  Now, we scroll back and read the _make it right_ sections. That should give us a fully functional web and ssap services environment.
 
+
+### _Make it right_
+
+ We finally define our SSAP service/interface. As usual for the `service` elements, the declaration is pretty straightforward. But I think it is worth noticing the `//ssap#hcd_condDescs` parameter inside the `ssapCore` element: it is a predefined set of conditions to query the SSAP database.
+
+```
+  <service id="ssa" allowed="form,ssap.xml">      <!-- Why we have "form" here?! Sould we? -->
+    <meta name="shortName">MAGIC SSAP</meta>
+    <meta name="ssap.dataSource">observation</meta>
+    <meta name="ssap.creationType">archival</meta>
+    <meta name="ssap.testQuery">MAXREC=1</meta>
+
+    <publish render="ssap.xml" sets="ivo_managed"/>
+
+    <ssapCore queriedTable="main">
+      <FEED source="//ssap#hcd_condDescs"/>   <!-- Do we have an option for ssap#mixc? Make sense?! -->
+    </ssapCore>
+  </service>
+```
 
 
 ## Summary
