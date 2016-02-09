@@ -11,6 +11,7 @@
   * [make it work](#growing-an-rd-ssa-form_data-mapping_make-it-work)
 1. [Services](#growing-an-rd-ssa-form_services)
   * [make it work](#growing-an-rd-ssa-form_services_make-it-work)
+1. [Summary](#growing-an-rd-ssa-form_summary)
 
  In this example we will setup an interface for spectral data access. Since a spectrum itself is a collection of _energy-vs-flux_ values, and we want to provide a set of such spectra, we can visualize such interface as a table of spectra, where each spectrum is stored in a file. Such file can be a FITS or VOtable format file. An example of such kind of table can be seen at the [MAGIC-VObs](http://vobs.magic.pic.es/fits/), where they relate observational data (in FITS format) to the corresponding articles.
 
@@ -210,3 +211,105 @@ $ gavo imp magic/q
  I highlight: we do not have our service working and the quality of the (meta)data inside our database, at this moment, is pretty poor.
 
  Now, we scroll back and read the _make it right_ sections. That should give us a fully functional web and ssap services environment.
+
+
+
+## Summary
+
+### _Make it work_
+
+ The minimum set of elements we've declared, just to make our data be handled minimally by DaCHS can be seeing as a whole below.
+
+```
+<resource schema="magic">
+
+  <!--                                                                        -->
+  <!--  Resource's metadata: here is how the world get to know your dataset.  -->
+  <!--                                                                        -->
+  <meta name="title">MAGIC test</meta>
+  <meta name="description">
+    The MAGIC project observes the VHE sky (GeV~TeV) through Cherenkov radiation events.
+    The project is operating since 2004 and with the support from the Spain-VO team
+    they provide data access through a VO-SSAP and web services.
+    Our goal here is to provide the same kind of service with the difference
+    that the data is transformed and homogeneized in its flux units, to values
+    in 'erg/(s.cm2)', and photon energy values in equivalent 'Hz' frequency values.
+  </meta>
+  <meta name="creationDate">02-02-2016</meta>
+  <meta name="subject">Spectra</meta>
+  <meta name="subject">VHE sources</meta>
+  <meta name="subject">Gamma-ray emission</meta>
+  
+  <meta name="creator.name">___</meta>
+  <meta name="contact.name">___</meta>
+  <meta name="contact.email">___</meta>
+  <meta name="instrument">___</meta>
+  <meta name="facility">MAGIC</meta>
+  
+  <meta name="source">
+    The MAGIC data center, http://magic.pic.es/
+  </meta>
+  <meta name="contentLevel">Research</meta>
+  <meta name="type">Catalog</meta>
+  
+  <meta name="coverage">
+    <meta name="waveband">Gamma-ray</meta>
+    <meta name="profile">AllSky ICRS</meta>
+  </meta>
+
+  
+  <!--------------------->
+  <!--  Table block    -->
+  <!--------------------->
+  <table id="main" onDisk="True">
+    <mixin
+      fluxCalibration="ABSOLUTE"
+      fluxUnit="erg/(s.cm**2)"
+      spectralUnit="Hz"
+      > //ssap#hcd
+    </mixin>
+  </table>
+  
+  <!--------------------->
+  <!--  Data block     -->
+  <!--------------------->
+  <data id="import">
+
+    <!--                      -->
+    <!--  data sources        -->
+    <!--                      -->
+    <sources pattern='FITS_out/*.fits' recurse="True" />
+
+    <!--                      -->
+    <!--  sources grammar     -->
+    <!--                      -->
+    <fitsProdGrammar hdu="1" qnd="False">
+      <rowfilter procDef="//products#define">
+        <bind name="table">"\schema.data"</bind>
+      </rowfilter>
+    </fitsProdGrammar>
+
+    <!--                      -->
+    <!--  make [data->table]  -->
+    <!--                      -->
+    <make table="main">
+      <rowmaker idmaps="*">
+        <apply procDef="//ssap#setMeta" name="setMeta">
+          <bind name="pubDID">\standardPubDID</bind>
+          <bind name="dstitle">@FILENAME</bind>
+          <bind name="targname">@OBJECT</bind>
+        </apply>
+      </rowmaker>
+    </make>
+
+  </data>
+
+  <!--------------------->
+  <!--  Service block  -->
+  <!--------------------->
+  <service id="web" defaultRenderer="form">
+    <dbCore queriedTable="main"/>
+  </service>
+
+</resource>
+```
