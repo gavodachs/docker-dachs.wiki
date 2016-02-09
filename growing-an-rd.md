@@ -155,4 +155,19 @@ $ gavo imp magic/q.rd
 
  Once we declared from where data comes and how it is supposed to be read, we just have to actually make it happen. So now we should fill the `make` element with key/value mappings/bindings.
 
- As suggested by the tutorial, at the SSAP note, we should define a `rowmaker` calling the `//ssap#setMeta` procedure. The `//ssap#setMeta` will declare for each row being parsed all those fields we could see at `localhost:8080/browse/magic/q` before.
+ As suggested by the tutorial, at the SSAP note, we should define a `rowmaker` calling the `//ssap#setMeta` procedure. The `//ssap#setMeta` will declare for each row being parsed all those fields we could see at `localhost:8080/browse/magic/q` before. In other words, the SSAP-set (`//ssap#setMeta`) is the complementary action (within `make` element) for a SSAP-mixin (`//ssap#hcd`) table structure.
+
+ The `make` element goes like:
+
+```
+		<make table="main">
+			<rowmaker idmaps="*">
+				<apply procDef="//ssap#setMeta" name="setMeta">
+					<bind name="pubDID">\standardPubDID</bind>
+					<bind name="dstitle">@FILENAME</bind>
+					<bind name="targname">@OBJECT</bind>
+				</apply>
+			</rowmaker>
+		</make>
+```
+
