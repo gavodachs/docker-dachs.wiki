@@ -464,6 +464,9 @@ $ gavo imp magic/q
 ```
 <resource schema="magic">
 
+  <!--                                                                        -->
+  <!--  Resource's metadata: here is how the world get to know your dataset.  -->
+  <!--                                                                        -->
   <meta name="title">MAGIC test</meta>
   <meta name="description">
     The MAGIC project observes the VHE sky (GeV~TeV) through Cherenkov radiation events.
@@ -495,18 +498,22 @@ $ gavo imp magic/q
     <meta name="profile">AllSky ICRS</meta>
   </meta>
 
+
+  <!-- =============== -->
+  <!--  Table block    -->
+  <!-- =============== -->
+
   <table id="main" onDisk="True">
     <mixin
       fluxCalibration="ABSOLUTE"
       fluxUnit="erg/(s.cm**2)"
       spectralUnit="Hz"
-
       fluxUCD="phot.flux.density;em.freq"
       spectralUCD="em.freq"
-
       > //ssap#hcd
     </mixin>
   </table>
+
 
   <table id="spectrum">
     <mixin
@@ -521,8 +528,15 @@ $ gavo imp magic/q
     </column>
   </table>
 
+
+  <!-- =============== -->
+  <!--  Data block     -->
+  <!-- =============== -->
+
   <data id="import">
+
     <sources pattern='FITS_out/*.fits' recurse="True" />
+
     <fitsProdGrammar hdu="1" qnd="False">
       <rowfilter procDef="//products#define">
         <bind name="table">"\schema.data"</bind>
@@ -545,7 +559,9 @@ $ gavo imp magic/q
 
   </data>
 
+
   <data id="build_sdm_data" auto="False">
+
     <embeddedGrammar>
       <iterator>
         <setup>
@@ -554,35 +570,45 @@ $ gavo imp magic/q
             from gavo.protocols import products
           </code>
         </setup>
-      <code>
-        fitsPath = products.RAccref.fromString(
-        self.sourceToken["accref"]).localpath
-        hdu = pyfits.open(fitsPath)[1]
-        for row in enumerate(hdu.data):
-          yield {"spectral": row[1][0], "flux": row[1][2], "fluxerror": row[1][3]}
-      </code>
+        <code>
+          fitsPath = products.RAccref.fromString(
+          self.sourceToken["accref"]).localpath
+          hdu = pyfits.open(fitsPath)[1]
+          for row in enumerate(hdu.data):
+            yield {"spectral": row[1][0], "flux": row[1][2], "fluxerror": row[1][3]}
+        </code>
       </iterator>
     </embeddedGrammar>
+
     <make table="spectrum">
       <parmaker>
         <apply procDef="//ssap#feedSSAToSDM"/>
       </parmaker>
     </make>
+
   </data>
+
+
+  <!-- =============== -->
+  <!--  Service block  -->
+  <!-- =============== -->
 
   <service id="web" defaultRenderer="form">
     <meta name="shortName">Magic Web</meta>
     <meta name="title">Magic Public Spectra Web Interface</meta>
+
     <dbCore queriedTable="main">
       <condDesc buildFrom="ssa_location"/>
       <condDesc buildFrom="ssa_dateObs"/>
     </dbCore>
+
     <outputTable>
       <autoCols>accref, mime, ssa_targname,ssa_aperture, ssa_dateObs</autoCols>
       <FEED source="//ssap#atomicCoords"/>
       <outputField original="ssa_specstart" displayHint="displayUnit=Angstrom"/>
       <outputField original="ssa_specend" displayHint="displayUnit=Angstrom"/>   <!-- Bug: try to use 'Hz' -->
     </outputTable>
+
   </service>
 
   <service id="ssa" allowed="ssap.xml">
@@ -597,6 +623,7 @@ $ gavo imp magic/q
     <ssapCore queriedTable="main">
       <FEED source="//ssap#hcd_condDescs"/>   <!-- Do we have an option for ssap#mixc? Make sense?! -->
     </ssapCore>
+
   </service>
 
 </resource>
