@@ -27,7 +27,7 @@ Note-2: The terms "gavo" and "dachs" are used interchangeably here; if/whenever 
 
 ## Resource metadata
 
-### Make it work
+### _Make it work_
 
  As explainded in ["the structure of an RD"](The-structure-of-an-RD), the set of `meta` elements at the beggining of your RD are there to explain why does it exist. To not start from a blank sheet, DaCHS provides a way to generate a template for such (meta)data collection. And it goes like described in [its guide](http://docs.g-vo.org/DaCHS/tutorial.html#starting-from-scratch):
 
@@ -91,7 +91,7 @@ $ gavo imp magic/q.rd
 
 ## Table definition
 
-### Make it work
+### _Make it work_
 
  We now define the basic table supporting the an SSA data structure. As explained [in the tutorial](http://docs.g-vo.org/DaCHS/tutorial.html#ssap) there are two (basic) kinds of such tables, for homogeneous data collections ([hdc](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin)) and heterogeneous data collections ([mixc](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-mixc-mixin)). Since we are dealing with data from the same instrument and pipeline we will use the "homogeneous", `//ssap#hcd`.
 
@@ -113,7 +113,7 @@ $ gavo imp magic/q.rd
 
 ## Data mapping
 
-### Make it work
+### _Make it work_
 
  At this very first moment on the `data` block we will define an absolutely generic element. That's why we just want to see what DaCHS has for us when we give to him the most fundamental blocks he needs to structure its tables internally.
 
@@ -185,7 +185,7 @@ $ gavo imp magic/q.rd
 
 ## Services
 
-### Make it work
+### _Make it work_
 
  Let us define a web form to search on and show our table "main". The least we can do, but gives what we want now, is a `service` element like the following:
 
