@@ -236,6 +236,12 @@ $ gavo imp magic/q.rd
           <bind name="pubDID">\standardPubDID</bind>
           <bind name="dstitle">@FILENAME</bind>
           <bind name="targname">@OBJECT</bind>
+          <!-- Here are some optional mappings -->
+          <bind name="targclass">"galaxy"</bind>
+          <bind name="alpha">@SRCPOS1</bind>
+          <bind name="delta">@SRCPOS2</bind>
+          <bind name="bandpass">"Gamma-ray"</bind>
+          <!-- ------------------------------- -->
         </apply>
       </rowmaker>
     </make>
