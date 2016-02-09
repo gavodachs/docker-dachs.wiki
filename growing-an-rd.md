@@ -321,7 +321,7 @@ $ gavo imp magic/q
   <service id="web" defaultRenderer="form">
     <meta name="shortName">Magic Web</meta>
     <meta name="title">Magic Public Spectra Web Interface</meta>
-    <dbCore queriedTable="main"/>
+    <dbCore queriedTable="main">
       <condDesc buildFrom="ssa_location"/>
       <condDesc buildFrom="ssa_dateObs"/>
     </dbCore>
