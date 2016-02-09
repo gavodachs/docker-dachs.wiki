@@ -148,7 +148,11 @@ $ gavo imp magic/q.rd
 
  We notice that a `rowfilter` element was declared also. This is necessary to bind the spectra files (pointed by the `sources` element) to our the table.
 
-**Markus**: I don't understand the rowfilter+procdef. The [procDef documentation](http://docs.g-vo.org/DaCHS/ref.html#element-procdef) is quite abstract. Since `procDef` talks about "procedure", `//products#define` says something about "enters values into grammar" and `rowfilter` sounds like an iterator, what I understand is that this `rowfilter` block is mandatory whenever I want to link my table to the files the grammar (here, fits) is accessing. About the `bind` element above: what does `\schema.data` mean?
+**Markus**: I don't understand the rowfilter+procdef. Since `procDef` talks about "procedure", `//products#define` says something about "enters values into grammar" and `rowfilter` sounds like an iterator, I just take for granted that this `rowfilter` block is mandatory whenever I want to link my table to the files the grammar (here, fits) is accessing. About the `bind` element above: what does `\schema.data` mean?
 
 
 ### Make
+
+ Once we declared from where data comes and how it is supposed to be read, we just have to actually make it happen. So now we should fill the `make` element with key/value mappings/bindings.
+
+ As suggested by the tutorial, at the SSAP note, we should define a `rowmaker` calling the `//ssap#setMeta` procedure. The `//ssap#setMeta` will declare for each row being parsed all those fields we could see at `localhost:8080/browse/magic/q` before.
