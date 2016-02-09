@@ -122,11 +122,17 @@ $ gavo imp magic/q.rd
 
  The `data` element is clearly lacking instructions on how to deal with the data, we need to declare from where and how our data is to be imported. The _where_ is done by declaring a `sources` element, while the _how_ is done through a grammar element.
 
+
+### Sources
+
  [Sources](http://docs.g-vo.org/DaCHS/ref.html#element-sources) will simply point to the data files. In this case, a bunch of FITS files inside a directory named 'FITS':
 
 ```
 		<sources pattern='FITS/*.fits' recurse="True" />
 ```
+
+
+### Grammar
 
  Grammars are elements for reading files containing your data, and as such there are lots of different grammars DaCHS had already implemented for us ;) In particular, since our data is stored in FITS files, we have two options to choose from, [fitsProdGrammar](http://docs.g-vo.org/DaCHS/ref.html#element-fitsprodgrammar) and [fitsTableGrammar](http://docs.g-vo.org/DaCHS/ref.html#element-fitstablegrammar). Reading the documentation we should be able to quickly choose for the `fitsProdGrammar` -- since we are interested in making a table with spectra files (fits) linked, where the fits header keywords are to be used for table cells.
 
@@ -136,8 +142,13 @@ $ gavo imp magic/q.rd
 		<fitsProdGrammar hdu="1" qnd="False">
 			<rowfilter procDef="//products#define">
 				<bind name="table">"\schema.data"</bind>
-				<bind name="preview">"\standardPreviewPath"</bind>
-				<bind name="preview_mime">"image/png"</bind>
 			</rowfilter>
 		</fitsProdGrammar>
 ```
+
+ We notice that a `rowfilter` element was declared also. This is necessary to bind the spectra files (pointed by the `sources` element) to our the table.
+
+**Markus**: I don't understand the rowfilter+procdef. The [procDef documentation](http://docs.g-vo.org/DaCHS/ref.html#element-procdef) is quite abstract. Since `procDef` talks about "procedure", `//products#define` says something about "enters values into grammar" and `rowfilter` sounds like an iterator, what I understand is that this `rowfilter` block is mandatory whenever I want to link my table to the files the grammar (here, fits) is accessing. About the `bind` element above: what does `\schema.data` mean?
+
+
+### Make
