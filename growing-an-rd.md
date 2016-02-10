@@ -30,8 +30,6 @@ Note-2: The terms "gavo" and "dachs" are used interchangeably here; if/whenever 
 
 ## Resource metadata
 
-### _Make it work_
-
  As explainded in ["the structure of an RD"](The-structure-of-an-RD), the set of `meta` elements at the beggining of your RD are there to explain why does it exist. To not start from a blank sheet, DaCHS provides a way to generate a template for such (meta)data collection. And it goes like described in [its guide](http://docs.g-vo.org/DaCHS/tutorial.html#starting-from-scratch):
 
 ```
@@ -89,9 +87,9 @@ $ gavo imp magic/q.rd
  **dd**:[IVOA on Resources Metadata](http://docs.g-vo.org/DaCHS/ref.html#rmi-style-metadata)
 
 
-## Table definition
+## _Make it work_
 
-### _Make it work_
+### Table definition
 
  We now define the basic table supporting the an SSA data structure. As explained [in the tutorial](http://docs.g-vo.org/DaCHS/tutorial.html#ssap) there are two (basic) kinds of such tables, for homogeneous data collections ([hdc](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin)) and heterogeneous data collections ([mixc](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-mixc-mixin)). Since we are dealing with data from the same instrument and pipeline we will use the "homogeneous", `//ssap#hcd`.
 
@@ -111,50 +109,7 @@ $ gavo imp magic/q.rd
  Appending this `table` block to our `resource` definition and running again `gavo import magic/q.rd` should still complain about a missing `data` block. But now we gain a link at the resource's page `http://localhost:8080/browse/magic/q`. Yes, if you've done that already and clicked on the link you noticed the link is broken...which we will fix in the very next step by defining some `data` for the joy of everybody.
 
 
-### _Make it right_
-
- For the "main" table, almost nothing should be done. But we can better define some of the [mixin parameters](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin) better:
-
-```
-  <table id="main" onDisk="True">
-    <mixin
-      fluxCalibration="ABSOLUTE"
-      fluxUnit="erg/(s.cm**2)"
-      spectralUnit="Hz"
-
-      fluxUCD="phot.flux.density;em.freq"
-      spectralUCD="em.freq"
-
-      > //ssap#hcd
-    </mixin>
-  </table>
-```
-
- But more important is the definition of another `table`: a table for dealing with the spectral data itself. The `mixin` that defines such `table` is the [//ssap#sdm-instance](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-sdm-instance-mixin). SDM stends for Spectral Data Model. The following table **depends** on our "main" table (because of the use of `//ssap@hcd` mixin there). The new `mixin` here adds two columns to the previous (hcd) one: _spectral_ and _flux_, although they are not declared here, they will become evident when we define the corresponding `data` element in the [next section](#growing-an-rd-ssa-form_data-mapping_make-it-right).
-
- There is a broader explanation in the DaCHS documentation about [making SDM tables](http://docs.g-vo.org/DaCHS/ref.html#making-sdm-tables).
-
-```
-  <table id="spectrum">
-    <mixin
-      ssaTable="main"
-      fluxDescription="Absolute Flux"
-      spectralDescription="Frequency"
-      > //ssap#sdm-instance
-    </mixin>
-    <column name="fluxerror" 
-            ucd="stat.error;phot.flux.density;em.freq">
-      <values nullLiteral="-999"/>
-    </column>
-  </table>
-```
-
- This `table` is then filled by the `data` element defined in the next corresponding section.
-
-
-## Data mapping
-
-### _Make it work_
+### Data mapping
 
  At this very first moment on the `data` block we will define an absolutely generic element. That's why we just want to see what DaCHS has for us when we give to him the most fundamental blocks he needs to structure its tables internally.
 
@@ -250,7 +205,81 @@ $ gavo imp magic/q.rd
  This completes the necessary steps -- or pieces -- for building up the minimal table structure on DaCHS internals. Let us quickly define an interface to see what we have in our table.
 
 
-### _Make it right_
+### Services
+
+ Let us define a web form to search on and show our table "main". The least we can do, but gives what we want now, is a `service` element like the following:
+
+```
+  <service id="web" defaultRenderer="form">
+    <dbCore queriedTable="main"/>
+  </service>
+```
+
+ Such `service` element should provide you with a huge search form (basically, all available table keys). (Nevermind, we'll not need to fill them to do a "give me all" search.)
+
+ Don't forget to update the resource definition asking `gavo` to import again:
+
+```
+$ gavo imp magic/q
+```
+
+ To see this interface (aka, renderer) just click on the corresponding/new link at our famous url, `http://localhost:8080/browse/magic/q` (it should point to `http://localhost:8080/magic/q/web/form`, I give it here for convenience). Scrolling till the end of the page you should be able to direct click the `OK` button and the whole table should come to you.
+
+ This is a ugly table, with lots of (useless) columns. And, depending on the quality of your FITS headers. Anyway, we are the _minimum_ steps, just to see how DaCHS handles our data.
+
+ I highlight: we do not have our service working and the quality of the (meta)data inside our database, at this moment, is pretty poor.
+
+ Now, we scroll back and read the _make it right_ sections. That should give us a fully functional web and ssap services environment.
+
+
+
+
+
+
+## _Make it right_
+
+### Table definition
+
+ For the "main" table, almost nothing should be done. But we can better define some of the [mixin parameters](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin) better:
+
+```
+  <table id="main" onDisk="True">
+    <mixin
+      fluxCalibration="ABSOLUTE"
+      fluxUnit="erg/(s.cm**2)"
+      spectralUnit="Hz"
+
+      fluxUCD="phot.flux.density;em.freq"
+      spectralUCD="em.freq"
+
+      > //ssap#hcd
+    </mixin>
+  </table>
+```
+
+ But more important is the definition of another `table`: a table for dealing with the spectral data itself. The `mixin` that defines such `table` is the [//ssap#sdm-instance](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-sdm-instance-mixin). SDM stends for Spectral Data Model. The following table **depends** on our "main" table (because of the use of `//ssap@hcd` mixin there). The new `mixin` here adds two columns to the previous (hcd) one: _spectral_ and _flux_, although they are not declared here, they will become evident when we define the corresponding `data` element in the [next section](#growing-an-rd-ssa-form_data-mapping_make-it-right).
+
+ There is a broader explanation in the DaCHS documentation about [making SDM tables](http://docs.g-vo.org/DaCHS/ref.html#making-sdm-tables).
+
+```
+  <table id="spectrum">
+    <mixin
+      ssaTable="main"
+      fluxDescription="Absolute Flux"
+      spectralDescription="Frequency"
+      > //ssap#sdm-instance
+    </mixin>
+    <column name="fluxerror" 
+            ucd="stat.error;phot.flux.density;em.freq">
+      <values nullLiteral="-999"/>
+    </column>
+  </table>
+```
+
+ This `table` is then filled by the `data` element defined in the next corresponding section.
+
+
+### Data mapping
 
  Here we define the `data` element for feeding the "spectrum" table declared in the [previous section](#growing-an-rd-ssa-form_table-definition_make-it-right). The lines below are quite more complex once we embed some blocks of (python) code. The code, as we may notice from the name of the grammar here in use, `embeddedGrammar`, is used for defining a custom grammar to ingest the spectral data found in our FITS files.
 
@@ -284,36 +313,7 @@ $ gavo imp magic/q.rd
  The `make` element here is just a generic (but necessary!) call to the procedure to sync the tables. All the hard work is at the `embeddedGrammar`.
 
 
-## Services
-
-### _Make it work_
-
- Let us define a web form to search on and show our table "main". The least we can do, but gives what we want now, is a `service` element like the following:
-
-```
-  <service id="web" defaultRenderer="form">
-    <dbCore queriedTable="main"/>
-  </service>
-```
-
- Such `service` element should provide you with a huge search form (basically, all available table keys). (Nevermind, we'll not need to fill them to do a "give me all" search.)
-
- Don't forget to update the resource definition asking `gavo` to import again:
-
-```
-$ gavo imp magic/q
-```
-
- To see this interface (aka, renderer) just click on the corresponding/new link at our famous url, `http://localhost:8080/browse/magic/q` (it should point to `http://localhost:8080/magic/q/web/form`, I give it here for convenience). Scrolling till the end of the page you should be able to direct click the `OK` button and the whole table should come to you.
-
- This is a ugly table, with lots of (useless) columns. And, depending on the quality of your FITS headers. Anyway, we are the _minimum_ steps, just to see how DaCHS handles our data.
-
- I highlight: we do not have our service working and the quality of the (meta)data inside our database, at this moment, is pretty poor.
-
- Now, we scroll back and read the _make it right_ sections. That should give us a fully functional web and ssap services environment.
-
-
-### _Make it right_
+### Services
 
  Now we should fix our faulty or missing services. First, remember our web form, with lots of fields available for searching the table and the plethora of columns being output? (I doubt you forgot, anyway...) Well, now we should fix it. Regarding the web form `service` we could evolve such element to what follows:
 
@@ -352,6 +352,13 @@ $ gavo imp magic/q
     </ssapCore>
   </service>
 ```
+
+
+
+
+
+
+
 
 
 ## Summary
