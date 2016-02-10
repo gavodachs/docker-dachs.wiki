@@ -21,7 +21,7 @@
 
   1. [Services](#growing-an-rd-ssa-form_make-it-right_services)
 
-1. [Summary](#growing-an-rd-ssa-form_summary)
+* [Summary](#growing-an-rd-ssa-form_summary)
 
  In this example we will setup an interface for spectral data access. Since a spectrum itself is a collection of _energy-vs-flux_ values, and we want to provide a set of such spectra, we can visualize such interface as a table of spectra, where each spectrum is stored in a file. Such file can be a FITS or VOtable format file. An example of such kind of table can be seen at the [MAGIC-VObs](http://vobs.magic.pic.es/fits/), where they relate observational data (in FITS format) to the corresponding articles.
 
