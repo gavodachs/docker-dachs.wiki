@@ -101,7 +101,7 @@ $ gavo imp magic/q.rd
 
  We now define the basic table supporting the an SSA data structure. As explained [in the tutorial](http://docs.g-vo.org/DaCHS/tutorial.html#ssap) there are two (basic) kinds of such tables, for homogeneous data collections ([hdc](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin)) and heterogeneous data collections ([mixc](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-mixc-mixin)). Since we are dealing with data from the same instrument and pipeline we will use the "homogeneous", `//ssap#hcd`.
 
-**to Markus**: it is not clear to me what is the impact in chosing one in place of other. I mean, what is the impact from the user point of view, and what is the information the operator should provide to each? Or, more clearly, what are the advantages between them? Also, at [ref:hdc](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin) docs it says "homogeneous means that all values in hcd_outpars are constant for all datasets"; who are "hcd_outpars"? (_Side question: The `//ssap#hcd` has many more parameters to available to be defined, but `//ssap#mixc` has much less; I understand that the "missing" ones come with the use of [setMixcMeta](http://docs.g-vo.org/DaCHS/ref.html#ssap-setmixcmeta) in the `rowmakers` element, right? The difference between them would be just convenience in writing the RD, then?_)
+**to Markus: _it is not clear to me what is the impact in chosing one in place of other. I mean, what is the impact from the user point of view, and what is the information the operator should provide to each? Or, more clearly, what are the advantages between them? Also, at [ref:hdc](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-hcd-mixin) docs it says "homogeneous means that all values in hcd_outpars are constant for all datasets"; who are "hcd_outpars"?_ (_Side question: The `//ssap#hcd` has many more parameters to available to be defined, but `//ssap#mixc` has much less; I understand that the "missing" ones come with the use of [setMixcMeta](http://docs.g-vo.org/DaCHS/ref.html#ssap-setmixcmeta) in the `rowmakers` element, right? The difference between them would be just convenience in writing the RD, then?_)**
 
 ```
   <table id="main" onDisk="True">
@@ -171,7 +171,8 @@ $ gavo imp magic/q.rd
 
  We notice that a `rowfilter` element was declared also. This is necessary to bind the spectra files (pointed by the `sources` element) to our the table.
 
-**Markus**: I don't understand the rowfilter+procdef. Since `procDef` talks about "procedure", `//products#define` says something about "enters values into grammar" and `rowfilter` sounds like an iterator, I just take for granted that this `rowfilter` block is mandatory whenever I want to link my table to the files the grammar (here, fits) is accessing. About the `bind` element above: what does `\schema.data` mean?
+
+**to Markus: _I don't understand the rowfilter+procdef. Since `procDef` talks about "procedure", `//products#define` says something about "enters values into grammar" and `rowfilter` sounds like an iterator, I just take for granted that this `rowfilter` block is mandatory whenever I want to link my table to the files the grammar (here, fits) is accessing. About the `bind` element above: what does `\schema.data` mean?_**
 
 
 #### Make
@@ -238,10 +239,6 @@ $ gavo imp magic/q
  I highlight: we do not have our service working and the quality of the (meta)data inside our database, at this moment, is pretty poor.
 
  Now, we scroll back and read the _make it right_ sections. That should give us a fully functional web and ssap services environment.
-
-
-
-
 
 
 ## _Make it right_
@@ -363,19 +360,13 @@ $ gavo imp magic/q
 
 
 
-
-
-
-
-
-
 ## Summary
 
 ### _Make it work_
 
  The minimum set of elements we've declared, just to make our data be handled minimally by DaCHS, can be seeing as a whole below. Copy-&-paste that for an "q.rd" file and try it. (Don't forget to grab the `FITS_out` files attached, and place them at the same directory as your RD.)
 
-`minimum.rd`:
+`q.rd`:
 ```
 <resource schema="magic">
 
@@ -477,7 +468,7 @@ $ gavo imp magic/q
 
 ### _Make it right_
 
-`good.rd`:
+`q.rd`:
 ```
 <resource schema="magic">
 
