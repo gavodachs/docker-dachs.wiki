@@ -3,6 +3,8 @@
  Below we exercise the creation of a resource on its steps, defining each block and verifying the partial results. 
  We start from the most basic block: the resource/schema metadata. Then define table and data contents. Finally, we define the services interface.
 
+Files (FITS) used in this tutorial can be found [here](http://90.147.69.217/owncloud/index.php/s/Ndt3ZYTrEfqHsJd).
+
 1. [Resource metadata](#growing-an-rd-ssa-form_resource-metadata)
 
 * _Make it work_
