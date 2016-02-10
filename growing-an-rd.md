@@ -5,19 +5,21 @@
 
 1. [Resource metadata](#growing-an-rd-ssa-form_resource-metadata)
 
-    _Make it work_
-1. [Table definition](#growing-an-rd-ssa-form_make-it-work_table-definition)
+* _Make it work_
 
-1. [Data mapping](#growing-an-rd-ssa-form_make-it-work_data-mapping)
+  1. [Table definition](#growing-an-rd-ssa-form_make-it-work_table-definition)
 
-1. [Services](#growing-an-rd-ssa-form_make-it-work_services)
+  1. [Data mapping](#growing-an-rd-ssa-form_make-it-work_data-mapping)
 
-    _Make it right_
-1. [Table definition](#growing-an-rd-ssa-form_make-it-right_table-definition)
+  1. [Services](#growing-an-rd-ssa-form_make-it-work_services)
 
-1. [Data mapping](#growing-an-rd-ssa-form_make-it-right_data-mapping)
+* _Make it right_
 
-1. [Services](#growing-an-rd-ssa-form_make-it-right_services)
+  1. [Table definition](#growing-an-rd-ssa-form_make-it-right_table-definition)
+
+  1. [Data mapping](#growing-an-rd-ssa-form_make-it-right_data-mapping)
+
+  1. [Services](#growing-an-rd-ssa-form_make-it-right_services)
 
 1. [Summary](#growing-an-rd-ssa-form_summary)
 
@@ -371,8 +373,9 @@ $ gavo imp magic/q
 
 ### _Make it work_
 
- The minimum set of elements we've declared, just to make our data be handled minimally by DaCHS can be seeing as a whole below.
+ The minimum set of elements we've declared, just to make our data be handled minimally by DaCHS, can be seeing as a whole below. Copy-&-paste that for an "q.rd" file and try it. (Don't forget to grab the `FITS_out` files attached, and place them at the same directory as your RD.)
 
+`minimum.rd`:
 ```
 <resource schema="magic">
 
@@ -472,8 +475,9 @@ $ gavo imp magic/q
 ```
 
 
-### Make it right
+### _Make it right_
 
+`good.rd`:
 ```
 <resource schema="magic">
 
