@@ -1,4 +1,5 @@
-# DaCHS on Docker
+DaCHS on Docker
+###############
 
 Here go the lines about encapsulating DaCHS in Docker container(s).
 
@@ -34,7 +35,11 @@ For instance, it would be nice to have ``DATASET_1`` and ``DATASET_2`` as "pluga
 
 Docker-DaCHS
 ============
+The (main) container encapsulates the server itself, files and directories to run the software clean.
 
+Detached config
+---------------
+To be able to have the settings independent from software installation -- for maintenance purposes, for example -- we would like to have files in ``/var/gavo/etc`` (remember file ``/etc/gavo.rc``) and alike directories to be part of another docker volume.
 
 Mobile datasets
 ===============
