@@ -33,13 +33,16 @@ The files structure of Dachs goes like::
 
 For instance, it would be nice to have ``DATASET_1`` and ``DATASET_2`` as "plugable" container/volumes. Also, site-dependent files like the ones in ``etc`` and ``web`` should compose the "main" container, but be editable.
 
+
 Docker-DaCHS
 ============
-The (main) container encapsulates the server itself, files and directories to run the software clean.
+The (main) container encapsulates the server itself, files and directories to run the software.
+
 
 Detached config
 ---------------
 To be able to have the settings independent from software installation -- for maintenance purposes, for example -- we would like to have files in ``/var/gavo/etc`` (remember file ``/etc/gavo.rc``) and alike directories to be part of another docker volume.
+
 
 Mobile datasets
 ===============
