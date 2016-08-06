@@ -7,30 +7,29 @@ Dachs is composed by two living blocks: (1) the data access interface consulting
 A very relevant point is to have a way to persist data and keep datasets separated.
 
 The files structure of Dachs follows::
-"
-/var/gavo
-├── cache
-├── etc
-│   ├── defaultmeta.txt
-│   ├── dsn
-│   ├── feed
-│   ├── trustedquery
-│   ├── untrustedquery
-│   └── userconfig.rd
-├── inputs
-│   ├── DATASET_1
-│   │   ├── data
-│   │   └── q.rd
-│   └── DATASET_2
-│       ├── data
-│       └── q.rd
-├── logs
-├── state
-│   └── uwsjobs
-├── tmp
-└── web
-    ├── nv_static
-    │   └── img
-    └── templates
-        └── root.html
-"
+
+  /var/gavo
+  ├── cache
+  ├── etc
+  │   ├── defaultmeta.txt
+  │   ├── dsn
+  │   ├── feed
+  │   ├── trustedquery
+  │   ├── untrustedquery
+  │   └── userconfig.rd
+  ├── inputs
+  │   ├── DATASET_1
+  │   │   ├── data
+  │   │   └── q.rd
+  │   └── DATASET_2
+  │       ├── data
+  │       └── q.rd
+  ├── logs
+  ├── state
+  │   └── uwsjobs
+  ├── tmp
+  └── web
+      ├── nv_static
+      │   └── img
+      └── templates
+          └── root.html
