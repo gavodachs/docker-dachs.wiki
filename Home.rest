@@ -6,7 +6,7 @@ Dachs is composed by two living blocks: (1) the data access interface consulting
 
 A very relevant point is to have a way to persist data and keep datasets separated.
 
-The files structure of Dachs follows::
+The files structure of Dachs goes like::
 
   /var/gavo
   ├── cache
@@ -33,3 +33,5 @@ The files structure of Dachs follows::
       │   └── img
       └── templates
           └── root.html
+
+, where ``DATASET_1`` and ``DATASET_2`` are hypothetical datasets with files ``q.rd`` named to describe the resources. Without loosing generality lots of files have been omitted in this tree and some other have been exposed, the reason is to call attention for files that carry information of interest for persistance.
