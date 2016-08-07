@@ -53,6 +53,9 @@ Whenever a dataset is added to *dachs-docker*, an ``gavo import`` command should
   $ gavo import /var/gavo/inputs/DATASET_1/q.rd
 
 
-Encapsulating
-=============
-A first try on dockerizing DaCHS can be seen at https://hub.docker.com/r/chbrandt/dachs-server/ .
+Dockerizing
+===========
+A first try on dockerizing DaCHS can be seen at the `Docker hub`_. There you have dachs and postgres servers running all together.
+
+
+.. Docker hub: https://hub.docker.com/r/chbrandt/dachs-server/
