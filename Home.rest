@@ -5,7 +5,7 @@ Here go some lines about encapsulating DaCHS in Docker container(s).
 
 Rationale
 =========
-Dachs is composed by two living blocks: (1) the data access interface consulting (2) a Postgres database. Not all data is stored in the sql-db, but instead reside in files within Dachs directories tree. Typically, those files -- which we can say _connect_ both running blocks -- are placed inside Dachs's ``GAVO_ROOT/inputs``.
+Dachs is composed by two living blocks: (1) the data access interface consulting (2) a Postgres database. Not all data is stored in the sql-db, but instead reside in files within Dachs directories tree. Typically, those files -- which we can say *connect* both running blocks -- are placed inside Dachs's ``GAVO_ROOT/inputs``.
 
 A very relevant point is to have a way to persist data and keep datasets separated.
 
@@ -55,7 +55,13 @@ Whenever a dataset is added to *dachs-docker*, an ``gavo import`` command should
 
 Dockerizing
 ===========
-A first try on dockerizing DaCHS can be seen at the `Docker hub`_. There you have dachs and postgres servers running all together. But no data, no persistence.
+A first try on dockerizing DaCHS can be seen at the `Docker hub`_. There you have dachs and postgres servers running all together. But no data, no persistence. Let's call this version ``v0.1``.
+
+Next step is to plug-in data volumes; to have data added from the outside world -- take ``DATASET_1`` and ``DATASET_2`` as examples.
+
+Volumes on
+----------
+
 
 
 .. _Docker hub: https://hub.docker.com/r/chbrandt/dachs-server/
