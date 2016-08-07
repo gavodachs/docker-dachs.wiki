@@ -59,9 +59,12 @@ A first try on dockerizing DaCHS can be seen at the `Docker hub`_. There you hav
 
 Next step is to plug-in data volumes; to have data added from the outside world -- take ``DATASET_1`` and ``DATASET_2`` as examples.
 
+
 Volumes on
 ----------
+Attaching a volume to a container, as well as detaching and keeping it for persistence to another mount in the future, are quite easy procedures. But some rules have to be followed to proceed properly on that.
 
+First of all, understand that volumes can be attached to a container *only* at the moment the container is initialized, volumes *cannot* be mounted on already running containers.
 
 
 .. _Docker hub: https://hub.docker.com/r/chbrandt/dachs-server/
