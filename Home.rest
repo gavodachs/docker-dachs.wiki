@@ -121,4 +121,14 @@ After that, you should find yourself inside server's shell. The next steps are t
 
 Now gavo/DaCHS should be accessible from the host (localhost) at port ``8080``.
 
+
+Next steps
+----------
+To make a proper, or better use of containers capacities, dachs (server) and postgres should be separated; each one to run in its own container. And then ``dachs`` access ``postgres`` through (tcp) network.
+
+Split dachs/postgres
+....................
+
+
+
 .. _Docker hub: https://hub.docker.com/r/chbrandt/dachs-server/
