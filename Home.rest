@@ -90,9 +90,33 @@ Next step is to plug-in data volumes; to have data added from the outside world 
 
 Volumes on
 ----------
-Attaching a volume to a container -- as well as detaching and keeping it for persistence to another mount in the future -- are quite simple procedures, just some rules have to be followed to proceed properly on that.
+Attaching a volume to a container -- as well as detaching and keeping it for persistence to another mount in the future -- is a simple process, we just have to follow some rules to make good use of it.
 
-First of all, volumes can be attached to a container *only* at the moment the container is initialized, volumes *cannot* be mounted on already running containers.
+First of all, volumes can be attached to a container *only* at the moment the container is initialized; volumes *cannot* be mounted on already running containers.
+Second, volumes are made to persist; this means that volumes will still exist even after the (main) container removal.
 
+To create a data volume, we basically initialize a container with no action, but a volume::
+
+ $ docker create --name dataset_1 \
+                 -v $PWD/DATASET_1:/var/gavo/inputs/dataset_1 \
+                 ubuntu /bin/true
+
+The line above supposes the directory ``DATASET_1`` is under our current directory. The volume created has ``/var/gavo/inputs/dataset_1`` mapping to host's ``$PWD/DATASET_1``. (The image ``ubuntu`` is used without particular reason; **any** image should do the job.)
+
+Now, another container can have access to the very same volume(s) mounted in ``dataset_1`` through ``docker run``'s option ``--volumes-from``; without further arguments, the vary same mounting points will be replicated.
+In our current sandbox, a line like the following is to work::
+
+ $ docker run -it --name server \
+                  --volumes-from dataset_1 \
+                  -p 8080:8080
+                  chbrandt/dachs-server
+
+After that, you should find yourself inside server's shell. The next steps are the usual ones to publish ``dataset_1``, we just have to put things up-and-running before::
+
+ $ service postgresql start
+ $ gavo serve start
+ $ gavo import dataset_1/q
+
+Now gavo/DaCHS should be accessible from the host (localhost) at port ``8080``.
 
 .. _Docker hub: https://hub.docker.com/r/chbrandt/dachs-server/
