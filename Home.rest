@@ -78,6 +78,9 @@ Picture the components::
                        ===============
 
 
+It is important to have this diagram in mind to understand not only the components but the steps to make data available for Docker each container can run only one process (ideally).
+
+
 Dockerizing
 ===========
 A first try on dockerizing DaCHS can be seen at the `Docker hub`_. There you have dachs and postgres servers running all together. But no data, no persistence. Let's call this version ``v0.1``.
