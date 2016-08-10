@@ -83,7 +83,7 @@ It is important to have this diagram in mind to understand not only the componen
 
 Dockerizing
 ===========
-A first try on dockerizing DaCHS can be taken from the `Docker hub`_ (the respective [Dockerfile](https://github.com/chbrandt/docker-dachs)).
+A first try on dockerizing DaCHS can be taken from the `Docker hub`_ (the respective Dockerfile is linked from there).
 There you have dachs and postgres servers running all together.
 Current version is ``v0.2``.
 
@@ -128,7 +128,20 @@ To make a proper, or better use of containers capacities, dachs (server) and pos
 
 Split dachs/postgres
 ....................
+I understand the very same image, for instance `chbrandt/dachs-server`_, can be used as base image for the new ones. **The use of two containers instead of one seem to be pretty simple, leaving to the ``dachs`` side a bit more of complexity for to deal with eventual permissions and resolving names -- I lack the details therein, that's why I call Markus here.**
+
+The new ``postgres`` image has to be slightly modified to ``EXPOSE`` postgres port (usually 5432) and to run the service during the initialization (``ENTRYPOINT=["service postgresql start"]``. Let's call this new image ``dachs-postgres``.
+
+I see no modifications to the ``dachs`` image, but to the container -- i.e, when image is ``run``.
+To connect to ``dachs-postgres``, the ``dachs-server`` has to ``run --link db``[1]_, where "``db``" here is the name given when the ``dachs-postgres`` image was ``run --name db``.
+From inside the container being initialized, a script (i.e, the ``ENTRYPOINT``) has to establish the connection.
+A set o environment variables will be available when using ``--link`` to help the setup of the application.
+In our case, considering we called the ``postgres`` container ``db`` and the exposed port was ``5432``, we will have the variable ``DB_PORT_5432_TCP_ADDR`` informing the ip address of that container. Other variables, like ``DB_PORT`` informing the whole address to reach the resource, are also available [*]_.
 
 
 
+.. _chbrandt/dachs-server: `Docker hub`_
 .. _Docker hub: https://hub.docker.com/r/chbrandt/dachs-server/
+
+.. [1] https://docs.docker.com/engine/userguide/networking/default_network/dockerlinks/
+.. [*] https://docs.docker.com/engine/userguide/networking/default_network/dockerlinks/#/environment-variables
