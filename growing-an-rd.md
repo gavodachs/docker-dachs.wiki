@@ -15,13 +15,13 @@ Files (FITS) used in this tutorial can be found [here](http://90.147.69.217/ownc
 
   1. [Services](#growing-an-rd-ssa-form_make-it-work_services)
 
-* _Make it right_
+* _Make it better_
 
-  1. [Table definition](#growing-an-rd-ssa-form_make-it-right_table-definition)
+  1. [Table definition](#growing-an-rd-ssa-form_make-it-better_table-definition)
 
-  1. [Data mapping](#growing-an-rd-ssa-form_make-it-right_data-mapping)
+  1. [Data mapping](#growing-an-rd-ssa-form_make-it-better_data-mapping)
 
-  1. [Services](#growing-an-rd-ssa-form_make-it-right_services)
+  1. [Services](#growing-an-rd-ssa-form_make-it-better_services)
 
 * [Summary](#growing-an-rd-ssa-form_summary)
 
@@ -240,10 +240,10 @@ $ gavo imp magic/q
 
  I highlight: we do not have our service working and the quality of the (meta)data inside our database, at this moment, is pretty poor.
 
- Now, we scroll back and read the _make it right_ sections. That should give us a fully functional web and ssap services environment.
+ Now, we scroll back and read the _make it better_ sections. That should give us a fully functional web and ssap services environment.
 
 
-## _Make it right_
+## _Make it better_
 
 ### Table definition
 
@@ -264,7 +264,7 @@ $ gavo imp magic/q
   </table>
 ```
 
- But more important is the definition of another `table`: a table for dealing with the spectral data itself. The `mixin` that defines such `table` is the [//ssap#sdm-instance](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-sdm-instance-mixin). SDM stends for Spectral Data Model. The following table **depends** on our "main" table (because of the use of `//ssap@hcd` mixin there). The new `mixin` here adds two columns to the previous (hcd) one: _spectral_ and _flux_, although they are not declared here, they will become evident when we define the corresponding `data` element in the [next section](#growing-an-rd-ssa-form_data-mapping_make-it-right).
+ But more important is the definition of another `table`: a table for dealing with the spectral data itself. The `mixin` that defines such `table` is the [//ssap#sdm-instance](http://docs.g-vo.org/DaCHS/ref.html#the-ssap-sdm-instance-mixin). SDM stends for Spectral Data Model. The following table **depends** on our "main" table (because of the use of `//ssap@hcd` mixin there). The new `mixin` here adds two columns to the previous (hcd) one: _spectral_ and _flux_, although they are not declared here, they will become evident when we define the corresponding `data` element in the [next section](#growing-an-rd-ssa-form_data-mapping_make-it-better).
 
  There is a broader explanation in the DaCHS documentation about [making SDM tables](http://docs.g-vo.org/DaCHS/ref.html#making-sdm-tables).
 
@@ -288,7 +288,7 @@ $ gavo imp magic/q
 
 ### Data mapping
 
- Here we define the `data` element for feeding the "spectrum" table declared in the [previous section](#growing-an-rd-ssa-form_table-definition_make-it-right). The lines below are quite more complex once we embed some blocks of (python) code. The code, as we may notice from the name of the grammar here in use, `embeddedGrammar`, is used for defining a custom grammar to ingest the spectral data found in our FITS files.
+ Here we define the `data` element for feeding the "spectrum" table declared in the [previous section](#growing-an-rd-ssa-form_table-definition_make-it-better). The lines below are quite more complex once we embed some blocks of (python) code. The code, as we may notice from the name of the grammar here in use, `embeddedGrammar`, is used for defining a custom grammar to ingest the spectral data found in our FITS files.
 
 ```
   <data id="build_sdm_data" auto="False">
@@ -468,7 +468,7 @@ $ gavo imp magic/q
 ```
 
 
-### _Make it right_
+### _Make it better_
 
 `q.rd`:
 ```
